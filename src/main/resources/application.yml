@@ -1,0 +1,42 @@
+# Configuração da DeltaDrive API.
+# Valores sensíveis vêm de variáveis de ambiente ou do arquivo .env (nunca commitado).
+spring:
+  application:
+    name: deltadrive-api
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    # Banco local: 127.0.0.1:5433, banco "projeto final" (o %20 é o espaço).
+    # Se renomear para projeto_final, troque aqui ou no .env.
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5433/projeto%20final}
+    username: ${DATABASE_USER:postgres}
+    password: ${DATABASE_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: validate   # o banco já existe: o Hibernate só confere, nunca altera
+    open-in-view: false
+    properties:
+      hibernate:
+        default_schema: public
+  data:
+    web:
+      pageable:
+        default-page-size: 20
+        max-page-size: 100
+
+server:
+  port: ${PORT:8080}
+
+jwt:
+  secret: ${JWT_SECRET:}
+  expires-min: ${JWT_EXPIRES_MIN:120}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
