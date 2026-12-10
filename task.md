@@ -4,7 +4,7 @@ O DeltaDrive registra sessões, stints, voltas, acertos e paradas de F1 em Postg
 
 | Entrega | Prazo em Fortaleza | Dependência |
 | --- | --- | --- |
-| BD · Semana 15 | 10/12/2026 às 23h59 | Prioridade imediata. Conferir o banco, fechar o modelo e provar sua integridade. |
+| BD · Semana 15 | 10/12/2026 às 23h59 | Prioridade imediata. Validar o banco de exemplo, fechar o modelo e provar sua integridade. |
 | BD · Semana 16 | 12/12/2026 às 23h59 | Usar o DDL validado na Semana 15 para carga, índices, segurança e transação. |
 | API · Semana 8 | 12/12/2026 às 23h59 | Mapear o mesmo esquema e usar a carga da Semana 16 nos testes de ponta a ponta. |
 
@@ -16,13 +16,13 @@ O DeltaDrive registra sessões, stints, voltas, acertos e paradas de F1 em Postg
 
 - [x] Confirmado na `main` em `1845d26`: Java 21, Spring Boot 3.5.16, Maven Wrapper, springdoc 2.8.17, jjwt 0.12.7 e pacotes em `br.com.deltadrive`.
 - [x] Configuração presente para PostgreSQL, variáveis de ambiente, Hibernate em `validate`, paginação e Actuator. Os diretórios de Postman, evidências e testes contêm apenas marcadores.
-- O contexto relata health UP e Swagger com resposta 401 em teste anterior. A validação da aplicação com o esquema real e a abertura pública do Swagger continuam pendentes.
+- O contexto relata health UP e Swagger com resposta 401 em teste anterior. A validação da aplicação com o esquema de exemplo e a abertura pública do Swagger continuam pendentes.
 
 ## BD · Semana 15 — modelo e integridade
 
-- [ ] **Conferir o banco existente.** Inventariar tabelas, colunas, tipos, chaves e views em `public` do banco local `projeto final` na porta 5433. Registrar diferenças frente ao modelo previsto antes de aplicar mudanças.
+- [x] **Disponibilizar o banco de exemplo.** PostgreSQL 16 em Docker com volume dedicado, 14 tabelas, view e carga fictícia. Usar esse ambiente nas demonstrações.
 - [ ] **Documentar os modelos.** Revisar o MER do pacote e publicar em `docs/` o MER conceitual, o modelo lógico com PK/FK e a fonte DBML. Conferir sessão–stint (1:N), volta–pit stop (1:0..1), piloto–equipe por temporada (N:N) e alocação por evento, piloto e composto.
-- [ ] **Versionar o esquema** em `database/01_ddl.sql`. Criar equipe, piloto, piloto_equipe, circuito, evento, sessao, carro, composto_pneu, stint, volta, pit_stop, setup, alocacao_pneu e usuario. Aplicar PKs compostas nas duas associativas, FKs, obrigatoriedade, unicidade e limites de domínio. A view `vw_volta` deve somar os três setores em milissegundos.
+- [x] **Versionar o esquema** em `database/01_ddl.sql`. Criar equipe, piloto, piloto_equipe, circuito, evento, sessao, carro, composto_pneu, stint, volta, pit_stop, setup, alocacao_pneu e usuario. Aplicar PKs compostas nas duas associativas, FKs, obrigatoriedade, unicidade e limites de domínio. A view `vw_volta` deve somar os três setores em milissegundos.
 - [ ] **Provar a integridade.** Em banco de teste vazio, executar o DDL e inserir uma volta com todos os vínculos válidos. Em `database/99_testes_integridade.sql`, demonstrar separadamente FK órfã, PK composta repetida, sigla duplicada e segunda parada na mesma volta. Guardar as mensagens reais em `docs/evidencias/bd/`.
 - [ ] **Fechar a entrega.** No README, explicar as anomalias de inserção, alteração e exclusão da planilha de voltas e sua decomposição até a 3FN. Incluir diagramas, ordem de execução e reflexão sobre PK/FK. Após revisão, marcar o commit entregue com `entrega-semana-15` e registrar o link no AVA.
 
