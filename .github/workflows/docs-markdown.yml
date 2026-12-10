@@ -1,0 +1,22 @@
+name: Política de documentação
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verificar-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar Markdown em docs
+        shell: bash
+        run: |
+          arquivos=$(git ls-files -- ':(icase)docs/*.md' ':(icase)docs/*.markdown' ':(icase)docs/*.mdown' ':(icase)docs/*.mkd' ':(icase)docs/*.mkdn' ':(icase)docs/*.mdwn' ':(icase)docs/*.rmd' ':(icase)docs/*.mdx')
+          if [[ -n "$arquivos" ]]; then
+            echo "Mova os arquivos Markdown para fora de docs/ antes do merge."
+            echo "$arquivos"
+            exit 1
+          fi
