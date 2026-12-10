@@ -10,6 +10,8 @@ O DeltaDrive registra sessões, stints, voltas, acertos e paradas de F1 em Postg
 
 **Fluxo de contribuição.** Fazer commits na branch permanente `developer` e solicitar revisão por PR de `developer` para `main`. Reutilizar `developer` nas próximas entregas e preservá-la após o merge.
 
+**Documentação na main.** Manter arquivos Markdown fora de `docs/`, inclusive nas subpastas. O plano fica em `task.md` e as instruções em `README.md`, ambos na raiz. Diagramas, evidências e a coleção Postman podem ficar em `docs/`.
+
 ## Ponto de partida
 
 - [x] Confirmado na `main` em `1845d26`: Java 21, Spring Boot 3.5.16, Maven Wrapper, springdoc 2.8.17, jjwt 0.12.7 e pacotes em `br.com.deltadrive`.
