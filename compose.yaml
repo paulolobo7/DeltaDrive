@@ -13,6 +13,8 @@ services:
       - ./database/01_ddl.sql:/docker-entrypoint-initdb.d/01_ddl.sql:ro
       - ./database/02_dml.sql:/docker-entrypoint-initdb.d/02_dml.sql:ro
       - ./database/03_indices.sql:/docker-entrypoint-initdb.d/03_indices.sql:ro
+      - ./database/04_seguranca.sql:/docker-entrypoint-initdb.d/04_seguranca.sql:ro
+      - ./database/05_transacoes.sql:/docker-entrypoint-initdb.d/05_transacoes.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "PGPASSWORD=$$POSTGRES_PASSWORD psql -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB -Atqc 'SELECT count(*) FROM vw_volta' > /dev/null"]
       interval: 5s
