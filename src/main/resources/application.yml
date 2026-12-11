@@ -6,10 +6,8 @@ spring:
   config:
     import: optional:file:.env[.properties]
   datasource:
-    # Banco local: 127.0.0.1:5433, banco "projeto final" (o %20 é o espaço).
-    # Se renomear para projeto_final, troque aqui ou no .env.
-    url: ${DATABASE_URL:jdbc:postgresql://localhost:5433/projeto%20final}
-    username: ${DATABASE_USER:postgres}
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:55432/deltadrive_exemplo}
+    username: ${DATABASE_USER:deltadrive_demo}
     password: ${DATABASE_PASSWORD:}
   jpa:
     hibernate:
