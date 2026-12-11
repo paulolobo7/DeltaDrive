@@ -31,3 +31,7 @@ Os scripts `database/01_ddl.sql` e `database/02_dml.sql` rodam nessa ordem na pr
 O [MER conceitual](docs/mer.png) mostra como uma sessão reúne os stints e como cada volta pode originar uma única parada. Um piloto pode correr por várias equipes ao longo das temporadas. A alocação de pneus identifica quantos jogos de um composto estão disponíveis para um piloto em um evento.
 
 O [modelo lógico](docs/modelo_logico.png) detalha as 14 tabelas, seus atributos e chaves. A [fonte DBML](docs/deltadrive.dbml) inclui os relacionamentos e restrições do [DDL PostgreSQL](database/01_ddl.sql). A view `vw_volta` calcula o tempo total a partir dos três setores.
+
+## Testes de integridade
+
+Em um banco de teste vazio, execute com `psql -v ON_ERROR_STOP=1` os arquivos `database/01_ddl.sql`, `database/02_dml.sql` e [99_testes_integridade.sql](database/99_testes_integridade.sql), nessa ordem. O último script insere uma volta válida, verifica o tempo total e testa quatro operações inválidas. Cada caso confere o SQLSTATE e a restrição acionada. A [saída do PostgreSQL](docs/evidencias/bd/integridade.txt) registra os resultados.
