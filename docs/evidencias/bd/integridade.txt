@@ -1,0 +1,11 @@
+BEGIN
+INSERT 0 1
+DO
+NOTICE:  OK | volta válida inserida | tempo total 73300 ms
+CREATE FUNCTION
+NOTICE:  OK | FK órfã | SQLSTATE 23503 | insert or update on table "volta" violates foreign key constraint "volta_stint_id_fkey" | Key (stint_id)=(-1) is not present in table "stint".
+NOTICE:  OK | PK composta repetida | SQLSTATE 23505 | duplicate key value violates unique constraint "piloto_equipe_pkey" | Key (piloto_id, equipe_id, temporada)=(1, 1, 2026) already exists.
+NOTICE:  OK | Sigla duplicada | SQLSTATE 23505 | duplicate key value violates unique constraint "piloto_sigla_key" | Key (sigla)=(LIM) already exists.
+NOTICE:  OK | Segunda parada na mesma volta | SQLSTATE 23505 | duplicate key value violates unique constraint "pit_stop_volta_id_key" | Key (volta_id)=(4) already exists.
+DO
+ROLLBACK
