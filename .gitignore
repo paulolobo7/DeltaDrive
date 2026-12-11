@@ -17,3 +17,8 @@ bin/
 # Sistema
 .DS_Store
 *.log
+
+# Documentação e evidências são mantidas na pasta irmã DeltaDrive-documentacao.
+/docs/
+*.md
+*.markdown

@@ -11,12 +11,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verificar Markdown em docs
+      - name: Verificar documentação na árvore do PR
         shell: bash
         run: |
-          arquivos=$(git ls-files -- ':(icase)docs/*.md' ':(icase)docs/*.markdown' ':(icase)docs/*.mdown' ':(icase)docs/*.mkd' ':(icase)docs/*.mkdn' ':(icase)docs/*.mdwn' ':(icase)docs/*.rmd' ':(icase)docs/*.mdx')
+          arquivos=$(git ls-files -- ':(icase)docs/**' ':(icase)*.md' ':(icase)*.markdown' ':(icase)*.mdown' ':(icase)*.mkd' ':(icase)*.mkdn' ':(icase)*.mdwn' ':(icase)*.rmd' ':(icase)*.mdx' ':(icase)*.pdf' ':(icase)*.docx' ':(icase)*.pptx' ':(icase)*.dbml')
           if [[ -n "$arquivos" ]]; then
-            echo "Mova os arquivos Markdown para fora de docs/ antes do merge."
+            echo "Guarde a documentação na pasta local DeltaDrive-documentacao."
             echo "$arquivos"
             exit 1
           fi
