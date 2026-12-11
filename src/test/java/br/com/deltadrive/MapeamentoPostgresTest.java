@@ -11,11 +11,13 @@ import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.client.TestRestTemplate;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 // Requer a carga de demonstração do Compose e DATABASE_PASSWORD configurada.
+@ActiveProfiles("test")
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @EnabledIfEnvironmentVariable(named = "DELTADRIVE_TEST_DB", matches = "true")
 class MapeamentoPostgresTest {
@@ -46,6 +48,8 @@ class MapeamentoPostgresTest {
         var health = http.getForObject("/actuator/health", JsonNode.class);
         assertThat(health.path("status").asText()).isEqualTo("UP");
         assertThat(http.getForObject("/swagger-ui.html", String.class)).contains("Swagger UI");
-        assertThat(http.getForObject("/v3/api-docs", JsonNode.class).has("openapi")).isTrue();
+        var contrato = http.getForObject("/v3/api-docs", JsonNode.class);
+        assertThat(contrato.has("openapi")).isTrue();
+        assertThat(contrato.at("/paths/~1api~1v1~1pilotos/post/security/0/bearer").isArray()).isTrue();
     }
 }
