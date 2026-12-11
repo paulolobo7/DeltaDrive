@@ -39,9 +39,19 @@ public class GlobalExceptionHandler {
         return erro(404, "NAO_ENCONTRADO", mensagem, req);
     }
 
+    @ExceptionHandler(RegraNegocioException.class)
+    ResponseEntity<ErroResponse> regra(RegraNegocioException ex, HttpServletRequest req) {
+        return erro(422, "REGRA_VIOLADA", ex.getMessage(), req);
+    }
+
+    @ExceptionHandler(ConflitoException.class)
+    ResponseEntity<ErroResponse> conflitoDePista(ConflitoException ex, HttpServletRequest req) {
+        return erro(409, "CONFLITO", ex.getMessage(), req);
+    }
+
     @ExceptionHandler(DataIntegrityViolationException.class)
     ResponseEntity<ErroResponse> conflito(HttpServletRequest req) {
-        return erro(409, "CONFLITO", "Cadastro duplicado ou com registros dependentes", req);
+        return erro(409, "CONFLITO", "Registro duplicado ou com dependentes", req);
     }
 
     @ExceptionHandler(BadCredentialsException.class)
