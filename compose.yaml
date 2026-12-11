@@ -12,6 +12,7 @@ services:
       - dados_exemplo:/var/lib/postgresql/data
       - ./database/01_ddl.sql:/docker-entrypoint-initdb.d/01_ddl.sql:ro
       - ./database/02_dml.sql:/docker-entrypoint-initdb.d/02_dml.sql:ro
+      - ./database/03_indices.sql:/docker-entrypoint-initdb.d/03_indices.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "PGPASSWORD=$$POSTGRES_PASSWORD psql -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB -Atqc 'SELECT count(*) FROM vw_volta' > /dev/null"]
       interval: 5s

@@ -64,3 +64,22 @@ O total também seria redundante. A view `vw_volta` soma os três setores a cada
 ### O que as chaves garantem na pista
 
 Uma piloto pode disputar várias temporadas pela mesma equipe. A PK composta de `piloto_equipe` permite registrar uma nova temporada e impede repetir o mesmo vínculo naquele ano. Já a FK `volta.stint_id` exige que toda volta pertença a um stint existente. Em `pit_stop`, a FK identifica a volta e a restrição `UNIQUE (volta_id)` limita cada volta a uma parada. Os testes acima exercitam essas regras diretamente no PostgreSQL.
+
+## Semana 16 · Índices para consultas de pista
+
+O PostgreSQL já mantém índices para o e-mail único e para a combinação de sessão, piloto e número do stint. O [script de índices](database/03_indices.sql) acrescenta dois índices parciais à tabela de voltas. A medição usou 210.208 voltas e as mesmas consultas antes e depois da criação.
+
+| Consulta | Antes | Depois | Mudança no plano |
+| --- | ---: | ---: | --- |
+| Listar as 3.005 entradas nos boxes | 31,065 ms | 1,268 ms | A varredura de toda a tabela deu lugar à leitura do índice simples em `stint_id`, restrito às voltas de entrada. |
+| Obter o melhor tempo elegível de um stint | 0,406 ms | 0,219 ms | O plano anterior buscava as voltas e calculava o mínimo. O índice composto em stint e soma dos setores permitiu ler apenas a primeira volta elegível em ordem de tempo. |
+
+Os tempos são de uma execução local. O índice de entradas ocupou 88 kB e exige uma entrada por volta marcada como `pit_in`. O composto ocupou 6.264 kB e exige calcular e indexar a soma dos setores a cada volta válida fora dos boxes. Corrigir um setor ou mudar a elegibilidade de uma volta também pode exigir manutenção do índice. [Planos completos com buffers](docs/evidencias/bd/indices.txt)
+
+Para reproduzir, aponte `PGDATABASE` e as demais variáveis de conexão do cliente PostgreSQL para um banco descartável vazio e execute na raiz do repositório:
+
+```sh
+psql -X -v ON_ERROR_STOP=1 -f database/01_ddl.sql -f database/02_dml.sql -f database/testes/medir_indices.sql
+```
+
+O teste cria os dados sintéticos e aplica o script de índices entre as duas medições. Em uma nova instância de demonstração, o Compose aplica somente os scripts 01, 02 e 03.
