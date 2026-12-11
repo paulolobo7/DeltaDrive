@@ -29,7 +29,7 @@ O DeltaDrive registra sessões, stints, voltas, acertos e paradas de F1 em Postg
 
 ## BD · Semana 16 — implementação física
 
-- [ ] **Carga reproduzível.** Preparar `database/02_dml.sql` com pelo menos cinco registros em cada uma das 14 tabelas. Conferir contagens e incluir dois pilotos na mesma sessão, setores conhecidos, voltas de boxes e alocações com e sem estoque para testar as análises e a parada.
+- [x] **Carga reproduzível.** Preparar `database/02_dml.sql` com pelo menos cinco registros em cada uma das 14 tabelas. Conferir contagens e incluir dois pilotos na mesma sessão, setores conhecidos, voltas de boxes e alocações com e sem estoque para testar as análises e a parada.
 - [ ] **Índices.** Em `database/03_indices.sql`, avaliar ao menos um índice simples e um composto com consultas reais. Conferir os índices já criados por PK e UNIQUE, carregar volume representativo em banco de teste, atualizar estatísticas e comparar o mesmo `EXPLAIN ANALYZE` antes e depois. Registrar plano, tempo observado e custo de escrita.
 - [ ] **Privilégios.** Em `database/04_seguranca.sql`, definir admin, analista de leitura e `deltadrive_app` com os privilégios necessários às rotas, incluindo exclusão dos cadastros permitidos. Demonstrar consulta aceita e DELETE negado como analista.
 - [ ] **Pit stop atômico.** Em `database/05_transacoes.sql`, marcar a volta de entrada, gravar a parada, debitar um jogo e abrir o stint seguinte. Demonstrar COMMIT com estoque e ROLLBACK sem estoque, comparando volta, parada, alocação e stints antes e depois.
