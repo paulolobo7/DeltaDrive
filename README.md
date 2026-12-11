@@ -25,3 +25,9 @@ ORDER BY p.sigla, v.numero_volta;
 No DBeaver, conecte-se a `127.0.0.1:55432`, banco `deltadrive_exemplo`, usuário `deltadrive_demo` e senha local de demonstração `deltadrive_local`. Para conectar a API, use os valores de `.env.example` no seu `.env`. Para personalizar a porta ou a senha antes da primeira inicialização, defina `DEMO_DB_PORT` ou `DEMO_DB_PASSWORD` e ajuste também `DATABASE_URL` ou `DATABASE_PASSWORD` da API.
 
 Os scripts `database/01_ddl.sql` e `database/02_dml.sql` rodam nessa ordem na primeira inicialização de um volume vazio. Para parar, execute `docker compose stop db`. O próximo `docker compose up -d --wait db` reutiliza o volume e preserva os registros.
+
+## Modelos do banco
+
+O [MER conceitual](docs/mer.png) mostra como uma sessão reúne os stints e como cada volta pode originar uma única parada. Um piloto pode correr por várias equipes ao longo das temporadas. A alocação de pneus identifica quantos jogos de um composto estão disponíveis para um piloto em um evento.
+
+O [modelo lógico](docs/modelo_logico.png) detalha as 14 tabelas, seus atributos e chaves. A [fonte DBML](docs/deltadrive.dbml) inclui os relacionamentos e restrições do [DDL PostgreSQL](database/01_ddl.sql). A view `vw_volta` calcula o tempo total a partir dos três setores.
